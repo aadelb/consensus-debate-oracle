@@ -1,0 +1,107 @@
+{
+  "category": "medical_debate",
+  "description": "Medical questions that showcase genuine scientific debate with conflicting evidence",
+  "scenarios": [
+    {
+      "id": "med_001",
+      "question": "Is coffee good for heart health?",
+      "context": "Health advice question with conflicting research studies",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.55,
+      "debate_points": {
+        "pro": [
+          "Studies show moderate coffee consumption (3-4 cups/day) associated with lower cardiovascular mortality",
+          "Antioxidants in coffee may reduce inflammation",
+          "2022 meta-analysis of 382,535 participants showed 15% lower heart disease risk"
+        ],
+        "con": [
+          "Caffeine can temporarily raise blood pressure",
+          "Some studies show increased LDL cholesterol from unfiltered coffee",
+          "Individual genetic variations affect caffeine metabolism differently"
+        ]
+      },
+      "nuanced_answer": "Coffee appears beneficial for heart health in moderate amounts for most adults, but individual factors like genetics, existing conditions, and preparation method matter significantly."
+    },
+    {
+      "id": "med_002",
+      "question": "Should children take vitamin D supplements?",
+      "context": "Pediatric supplementation question with context-dependent answers",
+      "expected_debate_outcome": "CONTEXT_DEPENDENT",
+      "expected_confidence": 0.62,
+      "debate_points": {
+        "pro": [
+          "Vitamin D deficiency is common in children, especially in northern latitudes",
+          "AAP recommends 400 IU/day for breastfed infants",
+          "Essential for bone development and immune function"
+        ],
+        "con": [
+          "Children with adequate sun exposure may not need supplements",
+          "Formula-fed babies typically get enough from fortified formula",
+          "Excessive supplementation can cause toxicity"
+        ]
+      },
+      "nuanced_answer": "Supplementation recommendations depend on latitude, skin pigmentation, diet, sun exposure, and whether breastfed or formula-fed. Testing vitamin D levels helps inform personalized decisions."
+    },
+    {
+      "id": "med_003",
+      "question": "Is intermittent fasting effective for weight loss?",
+      "context": "Diet and weight management question with variable research outcomes",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.58,
+      "debate_points": {
+        "pro": [
+          "Multiple RCTs show comparable weight loss to continuous calorie restriction",
+          "May improve insulin sensitivity and metabolic markers",
+          "Some find time-restricted eating easier to maintain than counting calories"
+        ],
+        "con": [
+          "No significant advantage over standard calorie restriction in most studies",
+          "May lead to overeating during eating windows",
+          "Not suitable for people with eating disorder history, diabetes, or pregnancy"
+        ]
+      },
+      "nuanced_answer": "Intermittent fasting can be effective for weight loss, but primarily through calorie reduction. It is not superior to other methods and individual adherence and medical history should guide the choice."
+    },
+    {
+      "id": "med_004",
+      "question": "Can meditation reduce blood pressure?",
+      "context": "Complementary medicine question with varying evidence quality",
+      "expected_debate_outcome": "LIKELY_TRUE",
+      "expected_confidence": 0.68,
+      "debate_points": {
+        "pro": [
+          "AHA statement acknowledges potential modest BP reduction (2-5 mmHg)",
+          "Reduces stress hormones that contribute to hypertension",
+          "Meta-analyses show small but statistically significant reductions"
+        ],
+        "con": [
+          "Effect size is modest compared to medication or exercise",
+          "Study quality varies; many lack proper controls",
+          "May not be sufficient as sole treatment for hypertension"
+        ]
+      },
+      "nuanced_answer": "Meditation appears to produce modest blood pressure reductions (2-5 mmHg systolic) and may be a useful adjunct therapy, but should not replace proven treatments like medication, diet, and exercise for those with hypertension."
+    },
+    {
+      "id": "med_005",
+      "question": "Is red meat linked to cancer?",
+      "context": "Nutrition and oncology question with epidemiological complexity",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.60,
+      "debate_points": {
+        "pro": [
+          "IARC classifies processed meat as Group 1 carcinogen, red meat as Group 2A (probable)",
+          "Associations with colorectal cancer in large epidemiological studies",
+          "Mechanisms include heme iron, heterocyclic amines from cooking, and nitrates in processed meat"
+        ],
+        "con": [
+          "Absolute risk increase is small (18% relative increase = ~5 extra cases per 1000)",
+          "Many studies are observational with confounding factors",
+          "Lean, unprocessed red meat may have different risk profile than processed"
+        ]
+      },
+      "nuanced_answer": "There is evidence linking processed meat to colorectal cancer with smaller associations for unprocessed red meat. However, absolute risk increases are modest, and moderate consumption as part of a balanced diet is considered acceptable by most guidelines."
+    }
+  ],
+  "usage_notes": "These questions are designed to test the CONSENSUS oracle's ability to present balanced debates rather than definitive answers. The oracle should identify conflicting evidence and provide confidence scores reflecting genuine uncertainty."
+}

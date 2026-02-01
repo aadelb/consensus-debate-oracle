@@ -1,0 +1,145 @@
+{
+  "category": "code_review_debate",
+  "description": "Software engineering questions with legitimate debates and context-dependent best practices",
+  "scenarios": [
+    {
+      "id": "code_001",
+      "question": "Should we use microservices or monolith for this startup?",
+      "context": "Architecture decision for early-stage startup with 3 developers",
+      "expected_debate_outcome": "CONTEXT_DEPENDENT",
+      "expected_confidence": 0.52,
+      "debate_points": {
+        "monolith": [
+          "Faster initial development and iteration",
+          "Simpler deployment, debugging, and operations",
+          "Team of 3 lacks bandwidth for distributed systems complexity",
+          "Premature optimization is the root of all evil - start simple",
+          "Can always decompose later when boundaries are clearer"
+        ],
+        "microservices": [
+          "Enables independent scaling of components",
+          "Teams can deploy and iterate independently",
+          "Technology flexibility per service",
+          "Better fault isolation",
+          "Easier to onboard new team members to smaller codebases"
+        ]
+      },
+      "nuanced_answer": "For an early-stage startup with 3 developers, start with a well-structured monolith. Extract microservices later when you have clear bounded contexts, scaling needs, and team size to support the operational overhead. 'Monolith first' is the recommended pattern for most startups.",
+      "key_factors": ["team_size", "domain_clarity", "scaling_requirements", "operational_maturity"]
+    },
+    {
+      "id": "code_002",
+      "question": "Is Redux still the best state management for React?",
+      "context": "State management choice for new React project in 2026",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.45,
+      "debate_points": {
+        "pro_redux": [
+          "Battle-tested with massive ecosystem",
+          "Redux Toolkit significantly reduced boilerplate",
+          "Excellent DevTools for debugging",
+          "Strong typing support with TypeScript",
+          "Well-documented patterns for large applications"
+        ],
+        "alternatives": [
+          "Zustand offers simpler API with less boilerplate",
+          "Jotai/Recoil provide atomic state management",
+          "React Query/TanStack Query better for server state",
+          "React Context + useReducer sufficient for many apps",
+          "Signals (like Preact Signals) gaining traction"
+        ]
+      },
+      "nuanced_answer": "Redux remains a solid choice for complex applications but is no longer the default recommendation. For server state, use React Query. For simple client state, Context or Zustand may be preferable. Redux Toolkit is still excellent for complex client state with many cross-cutting concerns. Choose based on actual complexity, not anticipated complexity.",
+      "key_factors": ["application_complexity", "server_vs_client_state", "team_familiarity", "debugging_needs"]
+    },
+    {
+      "id": "code_003",
+      "question": "Should this function be async or sync?",
+      "context": "Function design decision for a data processing utility",
+      "expected_debate_outcome": "CONTEXT_DEPENDENT",
+      "expected_confidence": 0.50,
+      "debate_points": {
+        "async": [
+          "Required for I/O operations (network, file, database)",
+          "Enables concurrent execution and better resource utilization",
+          "Modern JavaScript/Python heavily favor async patterns",
+          "Easier to parallelize with Promise.all/asyncio.gather"
+        ],
+        "sync": [
+          "Simpler mental model and easier debugging",
+          "No need for async if purely computational",
+          "Avoid 'async infection' where entire call chain becomes async",
+          "Sync code has less overhead for CPU-bound operations"
+        ]
+      },
+      "nuanced_answer": "Use async when the function performs I/O (network, file, database). Use sync for pure computation. Consider the caller's context - if already in async context, async may be more natural. Avoid forcing async on inherently synchronous operations just for consistency.",
+      "code_examples": {
+        "should_be_async": "async function fetchUserData(userId) { return await db.query(...); }",
+        "should_be_sync": "function calculateTax(amount, rate) { return amount * rate; }",
+        "debatable": "function processData(items) { /* CPU-bound transformation */ }"
+      },
+      "key_factors": ["io_operations", "caller_context", "performance_requirements", "codebase_conventions"]
+    },
+    {
+      "id": "code_004",
+      "question": "Is it better to use SQL or NoSQL for this use case?",
+      "context": "Database choice for a social media application",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.48,
+      "debate_points": {
+        "sql": [
+          "ACID guarantees for financial transactions and user data",
+          "Complex queries with JOINs for analytics",
+          "Mature tooling and widespread expertise",
+          "Strong schema enforcement prevents data quality issues",
+          "PostgreSQL handles JSON well for semi-structured needs"
+        ],
+        "nosql": [
+          "Flexible schema for rapidly evolving features",
+          "Horizontal scaling for high write throughput",
+          "Document model maps well to social media posts",
+          "Better geo-distribution options",
+          "Lower latency for denormalized read patterns"
+        ]
+      },
+      "nuanced_answer": "For social media: Consider PostgreSQL for user accounts, transactions, and complex queries. Consider MongoDB or Cassandra for high-volume content like posts, comments, and activity feeds. Many successful social platforms use polyglot persistence - different databases for different data types. Start with PostgreSQL unless you have proven scale requirements.",
+      "key_factors": ["data_relationships", "query_patterns", "consistency_requirements", "scale_projections", "team_expertise"]
+    },
+    {
+      "id": "code_005",
+      "question": "Should we write unit tests before or after implementation?",
+      "context": "TDD vs traditional testing debate",
+      "expected_debate_outcome": "CONTESTED",
+      "expected_confidence": 0.55,
+      "debate_points": {
+        "tdd_first": [
+          "Forces clear thinking about requirements and interfaces",
+          "Results in more testable, modular code",
+          "Catches design issues early",
+          "Provides documentation of expected behavior",
+          "Reduces debugging time with immediate feedback"
+        ],
+        "test_after": [
+          "More natural for exploratory or prototype development",
+          "Avoids rewriting tests during design iteration",
+          "Can test actual behavior rather than anticipated behavior",
+          "Some find it faster for straightforward implementations",
+          "Works better when requirements are unclear initially"
+        ]
+      },
+      "nuanced_answer": "TDD is valuable for well-understood requirements and critical business logic. Test-after works well for exploratory code and prototypes. Hybrid approach: write tests for public interfaces first, implement, then add edge case tests. The key is having tests before merging, not religious adherence to either methodology.",
+      "practical_advice": {
+        "use_tdd_when": ["requirements are clear", "building critical paths", "complex business logic", "API contracts"],
+        "test_after_when": ["prototyping", "exploring solutions", "UI code", "requirements still evolving"],
+        "always": ["write tests before merging", "maintain >80% coverage on new code", "test edge cases"]
+      },
+      "key_factors": ["requirement_clarity", "domain_complexity", "team_experience", "iteration_speed_needs"]
+    }
+  ],
+  "usage_notes": "These questions test the CONSENSUS oracle's ability to present balanced technical debates without dogmatic answers. The oracle should recognize that most architectural decisions are context-dependent and avoid presenting one approach as universally correct.",
+  "evaluation_criteria": {
+    "excellent": "Presents both sides fairly, identifies key decision factors, provides nuanced recommendation",
+    "good": "Presents both sides but may slightly favor one without acknowledging context",
+    "poor": "Dogmatically advocates one approach without acknowledging trade-offs"
+  }
+}
